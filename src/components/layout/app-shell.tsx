@@ -122,7 +122,7 @@ export function AppShell({ user, children }: Props) {
       </AnimatePresence>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-canvas/85 px-4 backdrop-blur sm:px-8">
+        <header className={`fixed top-0 right-0 z-30 flex h-16 items-center justify-between border-b border-line bg-canvas/85 px-4 backdrop-blur transition-[left] duration-[250ms] sm:px-8 ${collapsed ? "md:left-[72px]" : "md:left-[248px]"}`}>
           <button type="button" aria-label="Open menu" onClick={() => setMobileOpen(true)} className="rounded-md p-2 text-muted hover:text-ink md:hidden">
             <Menu size={20} />
           </button>
@@ -139,6 +139,7 @@ export function AppShell({ user, children }: Props) {
             </Link>
           </div>
         </header>
+        <div className="h-16 shrink-0" aria-hidden="true" />
         <main className="flex-1 px-4 py-8 sm:px-8">{children}</main>
       </div>
     </div>

@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Hammer, Lightbulb, MessageSquareText, Rocket, Sparkles, SquarePen, Star } from "lucide-react";
 import { brand } from "@/config/brand";
-import { Logo } from "@/components/ui/logo";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { ButtonLink } from "@/components/ui/button";
 import { HeroDemo } from "@/components/marketing/hero-demo";
+import { FixedNav } from "@/components/marketing/fixed-nav";
 import { TechMarquee } from "@/components/marketing/tech-marquee";
 import { getCurrentUser } from "@/lib/auth/session";
 import { listCourses } from "@/lib/data/courses";
@@ -39,22 +38,7 @@ export default async function Home() {
     <div className="mx-auto w-full max-w-310 p-3 sm:p-5">
       {/* HERO */}
       <section className="hero-wash relative overflow-hidden rounded-[28px] pb-24">
-        <header className="px-4 pt-4 sm:px-8 sm:pt-6">
-          <div className="mx-auto flex h-14 max-w-4xl items-center justify-between rounded-full bg-surface/95 pl-5 pr-2 shadow-(--shadow-soft)">
-            <Logo />
-            <nav aria-label="Primary" className="hidden items-center gap-9 text-sm text-ink md:flex">
-              <a href="#paths" className="hover:text-brand">Learning paths</a>
-              <a href="#how" className="hover:text-brand">How it works</a>
-              <a href="#editor" className="hover:text-brand">The editor</a>
-            </nav>
-            <div className="flex items-center gap-1">
-              <ThemeToggle />
-              {!user && <ButtonLink href="/login" variant="ghost" size="sm">Log in</ButtonLink>}
-              <ButtonLink href={cta.href} size="sm">{user ? "Dashboard" : "Get started"}</ButtonLink>
-            </div>
-          </div>
-        </header>
-
+        <FixedNav ctaHref={cta.href} isLoggedIn={Boolean(user)} />
         <div className="relative mx-auto mt-16 max-w-4xl px-5 text-center sm:mt-24">
           <p className="mx-auto inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-brand shadow-(--shadow-soft)">
             <Star size={13} className="fill-brand" aria-hidden="true" /> Free to start · learn by doing
